@@ -7,3 +7,7 @@ __pycache__/
 .impeccable/mocks/
 .impeccable/questions/
 .impeccable/review/
+
+# Presskit: salida generada y entorno local
+presskit/build/
+.venv-presskit/

@@ -31,6 +31,12 @@ ABOUT · RADIO · EVENTS · COMMUNITY · AGENCY, más (orden: qué es → músic
 - Imágenes siempre en alta resolución desde los originales (carpetas MIXTAPES, CARTELES, FOTACAS del usuario y la exportación de Instagram), nunca desde el press kit PDF (ahí están comprimidas). Carteles en 5/7 con `object-fit: contain`; retratos de artista 4:5 `cover`.
 - Galería exclusiva de fotos analógicas en `/s/<secret>/` (noindex): oculta hasta que `site.json` tenga `endpoint` (Apps Script, ver `apps_script_correos.gs`) o se construya con `--with-gate`.
 
+## Presskit (PDF)
+Generador en `presskit/` (ver su `README.md`): HTML con el CSS/fuentes de la web → Chrome headless → PDF 16:9 de 9 páginas en `presskit/build/` (ignorada; el PDF no se sube al repo, se entrega por fuera). **No se edita el PDF a mano: se edita `presskit/` o los JSON y se ejecuta `presskit/build.sh`.**
+- Textos de `artists.json`, `content.json`, `releases.json`, `links.json`, `site.json` (un cambio vale para web y PDF). Imágenes desde `source/`, nunca del PDF anterior.
+- Decisiones del dueño: **Tangente va el primero** en Integrantes (`ORDER` en `make_pages.py`); **títulos de sección en vertical** en el margen izquierdo; **sin página de índice**; mixes en **una sola página, solo portadas** (sin nombres, enlazadas, de más nueva a más vieja); carteles en el orden de la web.
+- Pendiente igual que en la web: carteles de Hangar48 (17 may) y Hangar48/Siroco (5 sep) en 4:5; presskit por artista (carpeta de Drive) y `contact@estocastic.xyz`.
+
 ## Identidades (no confundir)
 Gato = **Akagat** (@ak__gat) · Clim = **KLIM** (@klimthe_roland) · Juangui = **Neøpreno** (@juangui.222) · Sewa = **Tangente** (@tangente.py). SoundCloud: aka-gat, klimtheroland, borauricular, senoentrecoseno. Invitados que han tocado: Avsluta, Myrcene, Colell (no están en Agency).
 
