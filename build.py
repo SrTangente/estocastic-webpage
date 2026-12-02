@@ -544,7 +544,7 @@ def home_page(L, counts):
 <header class="hero"><img class="mark" src="/symbol.png" srcset="/symbol-s.png 480w, /symbol.png 800w" sizes="(max-width:480px) 52vw, 300px" width="800" height="595" alt="{t['symbol']}"><h1><img class="logo" src="/logo.png" alt="esτocasτic"></h1></header>
 <nav class="desk brk" style="--n:{len(SECTIONS)}" aria-label="{t['links']}">{chans}</nav>
 <p class="ext micro">{ext}</p></main>{footer()}'''
-    return page(L, t["home_title"], t["home_desc"], body, "/", ld=org_ld())
+    return page(L, t["home_title"], t["home_desc"], body, "/", ld=org_ld(), scripts=f'<script src="/assets/fx.js?v={av("fx.js")}" defer></script>')
 
 # ---------- LINKS (enlace de bio, estilo linktree) ----------
 def links_page(L):
@@ -571,7 +571,7 @@ def links_page(L):
 <header class="hero"><img class="mark" src="/symbol.png" srcset="/symbol-s.png 480w, /symbol.png 800w" sizes="(max-width:480px) 44vw, 210px" width="800" height="595" alt="{t['symbol']}"><h1><img class="logo" src="/logo.png" alt="esτocasτic"></h1></header>
 <nav class="lklist" aria-label="{t['links']}">{rows}</nav>
 <footer class="foot"><span class="slogan">Let waveforms collapse</span><span class="micro">@estocastic_</span></footer></main>'''
-    return page(L, "esτocasτic · Links", t["home_desc"], body, "/linktree/")
+    return page(L, "esτocasτic · Links", t["home_desc"], body, "/linktree/", scripts=f'<script src="/assets/fx.js?v={av("fx.js")}" defer></script>')
 
 # ---------- main ----------
 def redirect_page(L, target):

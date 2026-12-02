@@ -394,3 +394,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   --hairline-mid:#6b6b78;--hairline-lo:#33333d;--hairline-stroke:.9}
 .hl-stage svg{display:block;width:100%;height:100%}
 @media(max-width:860px){.about-cols{grid-template-columns:1fr;gap:6px}.hl-fig{position:relative;top:auto;margin-top:22px}}
+
+/* fx.js · variante b (Brillo): reflejo cromado sobre el símbolo, enmascarado con su propia silueta */
+.mk{position:relative;display:block;line-height:0;touch-action:pan-y}
+.glint{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;mix-blend-mode:plus-lighter;
+  background:
+    linear-gradient(104deg,transparent calc(var(--gx,50%) - 13%),hsla(calc(240 + var(--h,0)),85%,93%,.95) var(--gx,50%),transparent calc(var(--gx,50%) + 13%)),
+    radial-gradient(circle at var(--gx,50%) var(--gy,30%),hsla(calc(240 + var(--h,0)),90%,80%,.55),transparent 32%);
+  -webkit-mask:url(/symbol.png) center/contain no-repeat;mask:url(/symbol.png) center/contain no-repeat}
+.mark.spin~.glint{opacity:0}
