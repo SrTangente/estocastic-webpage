@@ -94,15 +94,12 @@ pages.append(page(1, "PRESS KIT", "PK01 · 0.00", f'''
 <div class="hero"><img class="mark" src="img/symbol.png" alt="Símbolo de esτocasτic"><h1 class="logo"><img src="img/logo-tint.png" alt="esτocasτic"></h1>
 <p class="micro">PRESS KIT · 2026</p></div>''', cover=True, t=2.0, label="Portada"))
 
-# 3 manifiesto (+ the symbol as hairline figure, the way About shows it)
-svg = (HERE / "hairline.svg").read_text().replace('aria-hidden="true"', 'aria-hidden="true" preserveAspectRatio="xMidYMid meet"', 1)
+# 2 manifiesto
 ab = content["about"]
 paras = "".join(f"<p>{e(p)}</p>" for p in ab["manifesto"])
 pages.append(page(2, "MANIFIESTO/01", "AB107 · 0.19", f'''
-<div class="content aboutc"><div class="atxt">
-<div class="defn"><b>{e(ab["term"])}</b><i>{e(ab["etym"])}</i><span>{e(ab["def"])}</span></div>
-<div class="prose">{paras}</div></div>
-<aside class="hl-fig">{brk('<div class="hl-stage" role="img" aria-label="Símbolo de esτocasτic">' + svg + '</div>')}</aside></div>''',
+<div class="content aboutc"><div class="defn"><b>{e(ab["term"])}</b><i>{e(ab["etym"])}</i><span>{e(ab["def"])}</span></div>
+<div class="prose">{paras}</div></div>''',
     title="Manifiesto", num="01", acc="var(--text)", t=5.5))
 
 # 4-5 integrantes (Tangente first)
@@ -129,29 +126,28 @@ pages.append(page(5, "EVENTOS/03", "EV121 · 0.25", f'''
 <div class="evtxt"><h2>Fiestas Estocastic</h2><p>{e(content["about"]["parties"])}</p></div></div>''',
     title="Eventos", num="03", acc="var(--yang)", t=16.9))
 
-# 7 eventos: PNC radio shows
-vids = "".join(f'<a class="vid" href="{e(v["url"])}"><div class="art">{brk(f"""<img src="img/radio-{v["thumb"]}.jpg" alt="Vídeo en PNC Radio: {e(v["title"])}">""")}<span class="play">PLAY</span></div>'
-               f'<div class="cap"><span>{e(v["title"])}</span></div></a>' for v in content["radio"])
-pages.append(page(6, "EVENTOS/03", "EV122 · 0.27", f'''
-<div class="content vc"><div class="vids">{vids}<div class="pnc"><b>PNC Radio</b></div></div></div>''',
-    title="Eventos", num="03", acc="var(--yang)", t=20.3, label="Eventos (2): PNC Radio"))
-
-# 8 mixes: covers only, newest first (names are on the covers)
+# 6 mixes: covers only, newest first (names are on the covers)
 rels = sorted(releases, key=lambda r: r["date"], reverse=True)
 covers = "".join(f'<a class="rel" href="{e(r["url"])}" aria-label="{e((r["series"] + " " + r["num"]).strip())} · {e(r["title"])}">'
                  f'{brk(f"""<img src="img/cover-{r["id"]}.jpg" alt="Portada: {e(r["title"])}">""")}</a>' for r in rels)
-pages.append(page(7, "MIXES/04", "RA114 · 0.22", f'<div class="content rc"><div class="rels">{covers}</div></div>',
-                  title="Mixes", num="04", acc="var(--yin)", t=23.8))
+pages.append(page(6, "MIXES/04", "RA114 · 0.22", f'<div class="content rc"><div class="rels">{covers}</div></div>',
+                  title="Mixes", num="04", acc="var(--yin)", t=20.3))
 
-# 9 contacto (linktree rows)
+# 7 PNC radio shows
+vids = "".join(f'<a class="vid" href="{e(v["url"])}"><div class="art">{brk(f"""<img src="img/radio-{v["thumb"]}.jpg" alt="Vídeo en PNC Radio: {e(v["title"])}">""")}<span class="play">PLAY</span></div>'
+               f'<div class="cap"><span>{e(v["title"])}</span></div></a>' for v in content["radio"])
+pages.append(page(7, "PNC RADIO/05", "RA115 · 0.27", f'<div class="content vc"><div class="vids">{vids}</div></div>',
+                  title="PNC Radio", num="05", acc="var(--yin)", t=23.8))
+
+# 8 contacto (the linktree rows, big)
 def lk(l):
     u = l["url"].replace("{contact}", CONTACT)
     if u == "/": u = site["domain"]
     sub = l["sub"].replace("{contact}", CONTACT)
     return f'<a class="lk{" primary" if l.get("primary") else ""}" href="{e(u)}"><span class="l">{e(l["label"])}</span><span class="s">{e(sub)}</span></a>'
-pages.append(page(8, "CONTACTO/05", "CT105 · 0.40", f'''
+pages.append(page(8, "CONTACTO/06", "CT106 · 0.40", f'''
 <div class="content cc"><div class="lklist">{"".join(lk(l) for l in links)}</div>
-<div class="cmark">{brk('<img src="img/symbol.png" alt="">')}</div></div>''', title="Contacto", num="05", acc="var(--text)", t=27.1))
+<div class="cmark">{brk('<img src="img/symbol.png" alt="">')}</div></div>''', title="Contacto", num="06", acc="var(--text)", t=27.1))
 
 # 10 closing photo
 pages.append(page(9, "ESTOCASTIC & FRIENDS", "PK10 · 0.99", f'''

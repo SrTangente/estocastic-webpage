@@ -10,7 +10,7 @@ cat = doc.pdf_catalog()
 
 # bookmarks: section -> first page (keep in step with make_pages.py)
 doc.set_toc([[1, "Portada", 1], [1, "01. Manifiesto", 2], [1, "02. Integrantes", 3],
-             [1, "03. Eventos", 5], [1, "04. Mixes", 7], [1, "05. Contacto", 8], [1, "Foto de grupo", 9]])
+             [1, "03. Eventos", 5], [1, "04. Mixes", 6], [1, "05. PNC Radio", 7], [1, "06. Contacto", 8], [1, "Foto de grupo", 9]])
 doc.set_metadata({"title": "esτocasτic · Press kit 2026", "author": "esτocasτic",
                   "subject": "Press kit 2026 del colectivo de música electrónica esτocasτic (Barcelona)",
                   "keywords": "esτocasτic, press kit, música electrónica, Barcelona", "creator": "estocastic.xyz", "producer": ""})

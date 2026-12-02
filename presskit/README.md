@@ -13,10 +13,9 @@ Necesita Google Chrome en `/Applications` y `source/` (originales; gitignorada).
 
 ## Qué sale de dónde
 - **Textos:** `artists.json` (bios, enlaces, `links_extra`), `content.json` (definición, manifiesto, párrafo de fiestas, vídeos de PNC), `releases.json` (mixes, de más nuevo a más viejo por `date`), `links.json` y `site.json` (contacto). Cambiar ahí cambia web y PDF.
-- **Páginas:** portada · manifiesto · integrantes ×2 · eventos (carteles) · eventos (vídeos de PNC) · mixes · contacto · foto de grupo. Cada sección lleva su título numerado en vertical en el margen izquierdo (`.vt` en `press.css`).
+- **Páginas (9):** portada · 01 Manifiesto · 02 Integrantes ×2 · 03 Eventos (carteles) · 04 Mixes (solo portadas, de más nueva a más vieja) · 05 PNC Radio (vídeos) · 06 Contacto (filas grandes de enlaces + símbolo) · foto de grupo. Cada sección lleva su título numerado en vertical en el margen izquierdo (`.vt` en `press.css`). Los marcadores de `finish.py` siguen esta numeración.
 - **Orden de integrantes:** `ORDER` en `make_pages.py` (Tangente, Akagat, KLIM, Neøpreno). Carteles: Yin Gathering y después `source/fiestas/07…01` (el orden de la web).
 - **Estilo:** `press.css` (mismos tokens que `assets/style.css`). Las ondas replican `assets/bg.js` en un fotograma fijo por página (`waves()`).
-- **Figura del manifiesto:** `hairline.svg` = la figura de contornos de About, capturada como vector. Si cambia en la web: `presskit/grab_hairline.sh`.
 - **Portada/contacto:** `symbol.png`; el logo en morado original se tiñe en `gen_assets.py` (`logo-tint.png`).
 
 ## Si se añade algo
